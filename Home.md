@@ -1,9 +1,9 @@
 # What is UALab?
-**UALab**(Ultracold Atom Laboratory) is a open source sofware developed by undergraduate and graduate students of **SCNU**(South China Normal University), the purpose of the software is to assist the experimental hardware and data acquisition and analysis in the ultracold atom laboratory.
+**UALab**(*Ultracold Atom Laboratory*) is a open source software developed by undergraduate and graduate students of **SCNU**(*South China Normal University*), the purpose of the software is to assist experimenters with hardware manipulation and data acquisition and analysis in the ultracold atom laboratory.
 # Sofware framework
 The framework of the software is based on the **MVC**(Model-View-Control).
 ## MODEL
-The pyqt5 framework based on signal and slot can coordinate the processing of input and output events.In order to ensure the running speed of the software, the acquisition of data flow, display of data flow, calculation and analysis of data flow and modification of parameters will be realized by multithreading in the running process of the software.
+The **Pyqt5** framework based on signal and slot can coordinate the processing of input and output events.In order to ensure the running speed of the software, the acquisition of data flow, display of data flow, calculation and analysis of data flow and modification of parameters will be realized by multithreading in the running process of the software.
 
 ## VIEW
 ### Command prompt output window
