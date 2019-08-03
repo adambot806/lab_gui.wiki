@@ -29,10 +29,10 @@ It mainly realizes the data selection of the calculation module and the correspo
 ### Camera Settings window
 Basic camera setting parameters.
 
-## CONTRIAL
+## CONTROL
 Control refers to the driver of the corresponding hardware, which is mainly through importing the python driver provided by the corresponding hardware, or through calling the driver of different languages.
 
-## WORKING FLOW
+## WORKFLOW
 ### Camera offline mode
 Software will load the default parameters and global variables in the process of start, choose **data directory** to load history data into the memory. Then you can select image from the **Image History Queue**, pay attention to ROI and cross line should be **separate** analysis, add ROI box and then click the **calAtom** checkbox, ROI will be calculated and get the corresponding atom number, add cross line and then click the **fitting** checkbox can obtain corresponding fitting crosse line. After analysis, you can choose to save the images on the Image History Queue or clear the images.
 
