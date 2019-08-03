@@ -1,4 +1,4 @@
-![](https://github.com/LingFengZhang24/lab_gui/blob/0cc07c475ce27b3ae3bb7b09f2e82f9422cf1999/UALab.png)
+![](https://github.com/LingFengZhang24/lab_gui/blob/master/UALab.png)
 # What is UALab?
 **UALab**(*Ultracold Atom Laboratory*) is a open source software developed by undergraduate and graduate students of **SCNU**(*South China Normal University*), the purpose of the software is to assist experimenters with hardware manipulation and data acquisition and analysis in the ultracold atom laboratory.
 ![](https://github.com/LingFengZhang24/lab_gui/blob/master/softwareLayout.png)
