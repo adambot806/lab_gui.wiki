@@ -1,0 +1,32 @@
+# Module Structure
+- Config
+  - config_file
+- Debug
+  - debug_data
+- Images
+  - icon
+- Driver
+  - Camera
+  - SLM
+- Model
+  - DataAnalysis
+  - Instruments
+    - Camera
+    - SLM
+- Widget
+  - CoreWidget
+    - AnalyseDataWidget
+    - ImgDisplaySetting
+    - ImgQueueWidget
+    - PlotMainWindowWidget
+    - PromptWidget
+    - ResultWidget
+  - CustomWidget
+    - CameraSetting
+    - SLMSetting
+- Utilities
+  - Helper
+  - IO
+- start_program
+
+
