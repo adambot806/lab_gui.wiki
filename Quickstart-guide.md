@@ -1,3 +1,4 @@
+GUI's architectural pattern is [MVC](https://www.wikiwand.com/en/Model%E2%80%93view%E2%80%93controller)
 - [Model](#model)
 - [View](#view)
   - [PlotMainWindow](#plotmainwindow)
@@ -8,23 +9,22 @@
   - [PromptWindow](#promptwindow)
   - [CameraSetting](#camerasetting)
   - [SLMSetting](#slmsetting)
-- [Control](#control)
+- [Controller](#controller)
 
 ## Model
 ### Calculation  model
-...
+* Calculate atom number model
+* Fitting cross line data
 
 ### Instrument model
-...
+* Camera model
+* SLM model
 
 ### Workflow model
-#### Main thread
-
-#### Image queue thread
-
-#### Calculation thread
-
-#### Camera thread
+* Main thread
+* Image queue thread
+* Calculation thread
+* Camera thread
 
 ## View
 ### PlotMainWindow
@@ -135,11 +135,12 @@ In the image selection module, the state of ROI radiobutton will be sent to the 
 
 ### ResultWindow
 #### Description
-Show the results of the calculation, which refers to the atomic number in the ROI region.
+Show the results of the calculation, which refers to the atom number in the ROI region.
 
 #### Code snippet
 ```python
 result_dock = ResultWidget()
+
 # result_dock's main widget is just the QLabel, which can be changed.
 result_dock.change_atom_num(OD)
 ```
@@ -167,14 +168,23 @@ This is simple redirection. The program's default standard output window becomes
 
 ### CameraSetting
 #### Description
+It can modify the basic camera parameters, including shutter time, gain, exposure time and so on.
 
 #### Code snippet
 
 ```python
+camera_setting = CameraSettingWidget()
+
+# camera_setting's exposure_time is a QDoubleSpinBox instance, where you can change the value and emit it as a signal
+# change_camera_params is a slot function that can restart a new camera producer thread with new exposure time
+camera_setting.exposure_time.valueChanged.connect(
+            lambda: change_camera_params("exposure time", camera_setting.exposure_time)
+            )
 
 ```
 
 #### Note
+Different camera parameters will be different, need to refer to the specific manual provided by the manufacturer.
 
 ### SLMSetting
 #### Description
@@ -187,4 +197,5 @@ This is simple redirection. The program's default standard output window becomes
 #### Note
 
 
-## Control
+## Controller
+Controller refers to the driver of the corresponding hardware, which is mainly through importing the python driver provided by the corresponding hardware, or through calling the driver of different languages.
