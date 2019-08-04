@@ -67,7 +67,7 @@ It is used to store the historical data of images for further data analysis. Dif
 
 #### Code snippet
 ```python
-img_queue = ImgQueue()
+img_queue = ImgQueueWidget()
 
 # start another thread to prevent the main thread "freeze" when load images into image queue.
 # use queue to communicate within different threads.
@@ -87,21 +87,50 @@ t.join()
 
 ```
 #### Note
+
 ### ImgDisplaySetting
 #### Description
+It consists of basic image processing, including **background removal**, **image blurring**, **image threshold setting**. It also provides a selection of data sources, including loading from **disk** and **camera**.
 
 #### Code snippet
+```python
+img_display_setting = ImgDisplaySetting()
 
+# img_display_setting is a window with many checkboxs and radiobuttons.
+# when you choose one, it will emit corresponding signal, here video_mode is the radiobutton, when camera is working,
+# choose video_mode will change camera to video mode, change_camera_mode is the slot.
+img_display_setting.video_mode.toggled.connect(lambda: change_camera_mode(img_display_setting.video_mode))
+
+# changePfMax is the slot function of pfMax, it will maintain the global parameter pfMax
+img_display_setting.pfMax.valueChanged.connect(img_display_setting.changePfMax)
+
+```
 #### Note
+Reasonable design will make the hardware and software more harmonious. When writing code for the data source section, consider **the original camera mode** to make your program more robust. Maintaining **global variables** makes the later computation modules elegant.
 
 ### ImgAnalysisSetting
 #### Description
+It consists of a data selection module and a parameter setting module. The data selection module includes adding ROI and cross line in the main display window. The parameter module consists of the parameters needed to calculate the atomic number.
 
 #### Code snippet
+```python
+img_analysis_setting = ImgAnalysisSetting()
+
+# img_analysis_setting.roi is the checkbox
+# plot_main_window.add_roi() is the slot function for add roi in main display window.
+img_analysis_setting.roi.stateChanged.connect(
+    lambda: plot_main_window.add_roi(img_analysis_setting.roi, self.img_analysis_setting.cross_line)
+    )
+
+# change_Detu is the slot function of Detu , it will maintain the global parameter Detu.
+img_analysis_setting.Detu.valueChanged.connect(img_analysis_setting.change_Detu)
+
+```
 
 #### Note
 
-### ResultWindow
+
+### ResultWidget
 #### Description
 Show the results of the calculation, which refers to the atomic number in the ROI region.
 
@@ -114,15 +143,16 @@ result_dock.change_atom_num(OD)
 #### Note
 It is important to note that, for ease of processing, the processing results in the **calculation thread** will be displayed directly, which requires the display module to be changed into a variable that can be modified between threads. Here, the variable is changed into a **queue of length one**. Of course you can use simpler and more efficient methods.
 
-### PropmtWindow
+### PropmtWidget
 #### Description
 It can give running hints in the running process and help experimenters to conduct experiments better.
 
 #### Code snippet
 ```python
-propmt_dock = PropmtWindow()
+propmt_dock = PropmtWidget()
 
 ```
 #### Note
+
 
 ## Control
