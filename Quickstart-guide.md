@@ -1,13 +1,13 @@
 - [Model](#model)
 - [View](#view)
-  - [PlotMainWindow](#plot-main-window)
-  - [ImgQueue](#image-queue)
-  - [ImgDisplaySetting](#image-display-setting)
-  - [ImgAnalysisSetting](#image-analysis-setting)
-  - [ResultWindow](#result-window)
-  - [PropmtWindow](#propmt-window)
-  - [CameraSetting](#camera-setting)
-  - [SLMSetting](#slm-setting)
+  - [PlotMainWindow](#plotmainwindow)
+  - [ImgQueue](#imgqueue)
+  - [ImgDisplaySetting](#imgdisplaysetting)
+  - [ImgAnalysisSetting](#imganalysissetting)
+  - [ResultWindow](#resultwindow)
+  - [PromptWindow](#promptwindow)
+  - [CameraSetting](#camerasetting)
+  - [SLMSetting](#slmsetting)
 - [Control](#control)
 
 ## Model
@@ -29,7 +29,7 @@
 ## View
 ### PlotMainWindow
 #### Description
-It is the main platform for image display and processing analysis. Image preprocessing can be carried out through basic image operations, which can refer to [ImgDisplaySetting](#plot-main-window). ROi and cross line can be added to collect the image of the area of interest and data on the cross line, so as to provide data for further data analysis.
+It is the main platform for image display and processing analysis. Image preprocessing can be carried out through basic image operations, which can refer to [ImgDisplaySetting](#imgdisplaysetting). ROi and cross line can be added to collect the image of the area of interest and data on the cross line, so as to provide data for further data analysis.
 
 #### Code snippet
 **Note**: This is just a demonstration of the idea, no real details.
@@ -60,10 +60,11 @@ plot_main_win.update_cross_section()
 plot_main_win.clear_win()
 ```
 #### Note
+This is the main module, where the data extraction is done. Neat functions will make the whole program more elegant. You can do a lot of image processing using the image processing functions that come with the [PyQtGraph](http://www.pyqtgraph.org/) framework without having to build wheels over and over again, which make your life easier.
 
 ### ImgQueue
 #### Description
-It is used to store the historical data of images for further data analysis. Different images can be selected for processing and analysis, which can refer to [PlotMainWindow](#plot-main-window). 
+It is used to store the historical data of images for further data analysis. Different images can be selected for processing and analysis, which can refer to [PlotMainWindow](#plotmainwindow). 
 
 #### Code snippet
 ```python
@@ -87,6 +88,7 @@ t.join()
 
 ```
 #### Note
+When the camera is working, it is necessary to coordinate the **producer queue** and the **consumer queue**.Or use a better way to communicate between threads.
 
 ### ImgDisplaySetting
 #### Description
@@ -113,6 +115,7 @@ Reasonable design will make the hardware and software more harmonious. When writ
 It consists of a data selection module and a parameter setting module. The data selection module includes adding ROI and cross line in the main display window. The parameter module consists of the parameters needed to calculate the atomic number.
 
 #### Code snippet
+
 ```python
 img_analysis_setting = ImgAnalysisSetting()
 
@@ -128,9 +131,9 @@ img_analysis_setting.Detu.valueChanged.connect(img_analysis_setting.change_Detu)
 ```
 
 #### Note
+In the image selection module, the state of ROI radiobutton will be sent to the corresponding slot function in the form of signal. In order to facilitate the connection between the signal and slot, the connection is made in the **main program**, also another slot function to **change the global variable** is connected with the same signal. The slot function for changing global variable can be removed if it is not needed later.
 
-
-### ResultWidget
+### ResultWindow
 #### Description
 Show the results of the calculation, which refers to the atomic number in the ROI region.
 
@@ -143,15 +146,44 @@ result_dock.change_atom_num(OD)
 #### Note
 It is important to note that, for ease of processing, the processing results in the **calculation thread** will be displayed directly, which requires the display module to be changed into a variable that can be modified between threads. Here, the variable is changed into a **queue of length one**. Of course you can use simpler and more efficient methods.
 
-### PropmtWidget
+### PromptWindow
 #### Description
 It can give running hints in the running process and help experimenters to conduct experiments better.
 
 #### Code snippet
+
 ```python
-propmt_dock = PropmtWidget()
+prompt_dock = PromptWidget()
+
+# redirect print statements to show a copy on "console"
+# print_redirect() replace stdout that both prints and emits the text as a signal
+sys.stdout = Helper.print_redirect()
+sys.stdout.print_signal.connect(update_console)
+```
+
+#### Note
+This is simple redirection. The program's default standard output window becomes prompt window.
+
+
+### CameraSetting
+#### Description
+
+#### Code snippet
+
+```python
 
 ```
+
+#### Note
+
+### SLMSetting
+#### Description
+
+#### Code snippet
+```python
+
+```
+
 #### Note
 
 
